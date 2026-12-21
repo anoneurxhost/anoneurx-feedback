@@ -21,17 +21,19 @@ type Entry = {
   noindex?: boolean;
 };
 
+const humanize = (s?: string) => (s || "").split("-").filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+
 // Exact-path map. For dynamic routes we fall back to pattern matching below.
 const map: Record<string, Entry> = {
   "/auth": { title: "Sign in — Anoneurx", description: "Sign in to Anoneurx." },
   "/login": { title: "Log in — Anoneurx", description: "Log in to Anoneurx." },
   "/signup": { title: "Create your Anoneurx account", description: "Create a free Anoneurx account." },
-  "/reportbug": { title: "Report a Bug — Anoneurx", description: "Report a bug in any Anoneurx product." },
+  "/reportbug": { title: "Send Feedback — Anoneurx", description: "Report a bug or share an idea for any Anoneurx product." },
 };
 
 // Pattern-based fallbacks for dynamic routes
 const patterns: { pattern: string; build: (params: Record<string, string | undefined>) => Entry }[] = [
-  { pattern: "/reportbug/:product", build: (p) => ({ title: `Report a Bug — ${p.product}`, description: `Report a bug in ${p.product}.` }) },
+  { pattern: "/reportbug/:product", build: (p) => ({ title: `Feedback — ${p.product === "blackwall" ? "Black Wall OS" : humanize(p.product)}`, description: "Report a bug or share an idea for this Anoneurx product." }) },
 ];
 
 const NOINDEX_PREFIXES = ["/auth", "/login", "/signup", "/dashboard", "/blacklink/auth", "/blacklink/dashboard", "/share/"];
